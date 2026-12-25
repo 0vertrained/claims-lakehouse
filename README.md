@@ -14,15 +14,16 @@ payer in it.
 - [x] The rules for when the two reports agree, written before the first comparison
 - [x] Bronze: each file loaded once
 - [x] Silver: one row for each claim, checked
-- [ ] Gold: the new report
+- [x] Gold: the new report
 - [ ] Who may read what, in Unity Catalog
 - [ ] One job that runs it all, defined in this repository
 - [ ] The old and the new report compared
 
-Bronze and silver have run on Databricks, on the free edition. Six files gave 63,000 rows in
-bronze and 60,000 claims in silver, and a second run of each changed nothing. The checks and the
-new report have been tried in test catalogs, deleted since. The report matched the answer key in
-every cell, and in a catalog broken on purpose each check caught its fault.
+The first four notebooks have run on Databricks, on the free edition, on the first six files:
+63,000 rows in bronze, 60,000 claims in silver, and 5,760 denied claims in the report, the same
+as the answer key in every line. The comparison and the job have been tried in test catalogs,
+deleted since. There, all seven files went through in one run. A file sent twice under another
+name made the checks stop the run, and the report stayed as it was.
 
 ## The files
 
@@ -99,20 +100,36 @@ python3 -m unittest
 
 The rest runs on Databricks. The free edition is enough. Install the
 [Databricks command line tool](https://docs.databricks.com/aws/en/dev-tools/cli/install), sign
-in, and upload the notebooks:
+in, and upload the notebooks and the job:
 
 ```bash
 databricks auth login
 databricks bundle deploy
 ```
 
-Then, in the workspace, open `claims-lakehouse/files/notebooks`:
+In the workspace, run `claims-lakehouse/files/notebooks/0_setup` once. It makes the catalog
+`claims_dev` with its schemas and volumes. Then send the first six files, and run the job:
 
-1. Run `0_setup`. It makes the catalog `claims_dev` with its schemas and volumes.
-2. Upload the first six files:
+```bash
+databricks fs cp -r data/landing dbfs:/Volumes/claims_dev/landing/files
+databricks bundle run denial_report
+```
 
-   ```bash
-   databricks fs cp -r data/landing dbfs:/Volumes/claims_dev/landing/files
-   ```
+The job runs five notebooks in a row. Each one waits for the one before it, and if one fails,
+those after it don't start:
 
-3. Run `1_bronze`, `2_silver`, `3_checks` and `4_gold`, in this order.
+| Step | What it does |
+|---|---|
+| `1_bronze` | Loads each new file once, as it came |
+| `2_silver` | Keeps one checked row for each claim, with its newest answer |
+| `3_checks` | Stops the run if the numbers don't add up |
+| `4_gold` | Builds the new report |
+| `5_compare` | Explains every difference to the old report, or stops |
+
+To see November arrive, run the old report for it and send the seventh file:
+
+```bash
+python3 old_report/run.py 2026-11
+databricks fs cp -r data/later dbfs:/Volumes/claims_dev/landing/files
+databricks bundle run denial_report
+```

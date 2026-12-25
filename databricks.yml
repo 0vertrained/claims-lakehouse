@@ -1,4 +1,4 @@
-# Puts the notebooks into your Databricks workspace: databricks bundle deploy
+# Puts the notebooks and the job into your Databricks workspace: databricks bundle deploy
 # The workspace's address is not in here. The command line tool takes it from your sign-in.
 bundle:
   name: claims-lakehouse
@@ -13,3 +13,49 @@ targets:
     default: true
     workspace:
       root_path: /Workspace/Users/${workspace.current_user.userName}/claims-lakehouse
+
+resources:
+  jobs:
+    denial_report:
+      name: denial-report
+      description: Loads new claim files, checks them, builds the denial report, compares it with the old one.
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: claims_dev
+      # Every morning at six, but paused: a project for learning doesn't need to run daily.
+      schedule:
+        quartz_cron_expression: 0 0 6 * * ?
+        timezone_id: America/Denver
+        pause_status: PAUSED
+      # Whoever deployed the job gets an email when a run fails.
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      # Each step waits for the one before it. If one fails, those after it don't start.
+      tasks:
+        - task_key: bronze
+          notebook_task:
+            notebook_path: notebooks/1_bronze.py
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          notebook_task:
+            notebook_path: notebooks/2_silver.py
+        - task_key: checks
+          depends_on:
+            - task_key: silver
+          disable_auto_optimization: true # no retries: a check that failed would fail again
+          notebook_task:
+            notebook_path: notebooks/3_checks.py
+        - task_key: gold
+          depends_on:
+            - task_key: checks
+          notebook_task:
+            notebook_path: notebooks/4_gold.py
+        - task_key: compare
+          depends_on:
+            - task_key: gold
+          disable_auto_optimization: true
+          notebook_task:
+            notebook_path: notebooks/5_compare.py
