@@ -15,7 +15,7 @@ payer in it.
 - [x] Bronze: each file loaded once
 - [x] Silver: one row for each claim, checked
 - [x] Gold: the new report
-- [ ] Who may read what, in Unity Catalog
+- [x] Who may read what, in Unity Catalog
 - [x] One job that runs it all, defined in this repository
 - [x] The old and the new report compared
 
@@ -24,9 +24,11 @@ seconds with nothing new to load. There are 63,000 rows in bronze, 60,000 claims
 5,760 denied claims in the report, the same as the answer key in every line, and every
 difference to the old report has a cause.
 
-November and the access rules have been tried in test catalogs, deleted since. So has a file
-that was sent twice under another name: the checks stopped the run, and the report stayed as it
-was.
+The access rules are set there too. A test login in the group `claims_analysts` could read the
+report and was refused the files, bronze and silver.
+
+November has been tried in test catalogs, deleted since. So has a file that was sent twice under
+another name: the checks stopped the run, and the report stayed as it was.
 
 ## The files
 
@@ -149,7 +151,8 @@ those after it don't start:
 
 For the access rules, make the groups `claims_analysts` and `claims_denial_team` in the
 workspace settings, under Identity and access. Then run the notebook `access` once.
-`access_test` tries every table as whoever runs it.
+`access_test` tries every table as whoever runs it. To run it as someone else, make a service
+principal in the same settings, add it to a group, and let a job run as it.
 
 To see November arrive, run the old report for it and send the seventh file:
 

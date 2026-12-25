@@ -21,6 +21,12 @@ found = []
 
 # COMMAND ----------
 
+for group in ("claims_analysts", "claims_denial_team"):
+    member = spark.sql(f"SELECT is_account_group_member('{group}')").first()[0]
+    found.append(f"{'is in' if member else 'is not in'} {group}")
+
+# COMMAND ----------
+
 try:
     dbutils.fs.ls(f"/Volumes/{catalog}/landing/files")
     found.append("can read    landing files")
