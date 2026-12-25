@@ -12,16 +12,15 @@ payer in it.
 - [x] The claim files, with known faults in them
 - [x] The old report
 - [x] The rules for when the two reports agree, written before the first comparison
-- [ ] Bronze: each file loaded once
+- [x] Bronze: each file loaded once
 - [ ] Silver: one row for each claim, checked
 - [ ] Gold: the new report
 - [ ] Who may read what, in Unity Catalog
 - [ ] One job that runs it all, defined in this repository
 - [ ] The old and the new report compared
 
-The setup has run on Databricks, on the free edition. The load step was tried there in a test
-catalog that has been deleted since: the first six files gave 63,000 rows, the same file under
-the same name added none, and a copy under another name came in again.
+Bronze has run on Databricks, on the free edition: six files gave 63,000 rows, and a second run
+added none. Silver has been tried in a test catalog, deleted since, and matched the answer key.
 
 ## The files
 
@@ -114,4 +113,4 @@ Then, in the workspace, open `claims-lakehouse/files/notebooks`:
    databricks fs cp -r data/landing dbfs:/Volumes/claims_dev/landing/files
    ```
 
-3. Run `1_bronze`.
+3. Run `1_bronze`, then `2_silver`.

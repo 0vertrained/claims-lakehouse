@@ -62,11 +62,14 @@ load.awaitTermination()
 
 # MAGIC %md
 # MAGIC ## How many rows are there now?
+# MAGIC
+# MAGIC The table below has one line for each file. The total is printed under it.
 
 # COMMAND ----------
 
-display(spark.table(table).groupBy("_file").count().orderBy("_file"))
-print(f"{spark.table(table).count():,} rows in {table}")
+rows = spark.table(table)
+display(rows.groupBy("_file").agg(F.count("*").alias("rows")).orderBy("_file"))
+print(f"{rows.count():,} rows in {table}")
 
 # COMMAND ----------
 
