@@ -1,0 +1,17 @@
+# Made by tools/make_claims.py, the same every time
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# The Databricks command line keeps its deployment state here
+.databricks/
+
+# Never in the repository: logins, tokens, workspace addresses
+.env
+.env.*
+.databrickscfg
+
+.DS_Store
