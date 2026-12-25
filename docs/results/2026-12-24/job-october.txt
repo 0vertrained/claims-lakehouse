@@ -1,0 +1,63 @@
+The job on the first six files, in the catalog claims_dev
+
+Bronze and silver had been loaded by hand before, so there was nothing new to load.
+
+Started December 24, 2026, 19:20 Mountain Time. 90 seconds in all.
+
+  bronze   passed        17 s
+  silver   passed        17 s
+  checks   passed        20 s
+  gold     passed        10 s
+  compare  passed        15 s
+
+
+What the steps printed
+
+silver
+------
+
+  reason                      count
+  the amount is not a number  180
+  no claim id                 120
+
+added:   0
+updated: 0
+bronze has 63,000 rows, silver has 60,000 claims
+
+checks
+------
+     300  set aside, because nobody can use them
+     300  the same answer, sent twice
+   2,400  an older answer, because the claim has a newer one
+  60,000  in silver, one for each claim
+  63,000  together
+  63,000  rows in bronze
+
+  file                rows_loaded  money_loaded  rows_sent  money_sent  agrees
+  claims_2026-05.csv  10100        5331601.05    10100      5331601.05  yes
+  claims_2026-06.csv  10580        5562808.43    10580      5562808.43  yes
+  claims_2026-07.csv  10580        5702595.62    10580      5702595.62  yes
+  claims_2026-08.csv  10580        5670950.69    10580      5670950.69  yes
+  claims_2026-09.csv  10580        5711362.91    10580      5711362.91  yes
+  claims_2026-10.csv  10580        5733138.38    10580      5733138.38  yes
+
+  check                                passed  found
+  Every row is accounted for           yes     63,000 of 63,000
+  Each claim is there once             yes     0 too many
+  Each claim shows its newest answer   yes     0 don't
+  Each file matches its control total  yes     all of them
+  Each denial has a known reason       yes     0 don't
+
+All checks passed. The report may be built.
+
+compare
+-------
+120 lines in the old report, 0 that I can't repeat
+   8,214     4,393,863.92  the old report, through 2026-10
+  -1,449      -771,861.04  Paid later
+    -965      -513,489.89  Denied again
+     -90       -11,575.60  Not usable
+     -22       -13,474.75  In the file twice
+     +72       +32,951.98  No payer
+   5,760     3,116,414.62  the new report
+145 lines in the new report, 0 with a difference nobody can explain

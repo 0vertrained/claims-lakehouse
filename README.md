@@ -7,28 +7,22 @@ difference between them gets a cause.
 This is a project for learning. All the data is made up: there is no real person, claim or
 payer in it.
 
-## Status
+It has run on Databricks' free edition. Through November 2026 the old report says 9,625 denied
+claims and the new one 6,672, and each claim in between has a cause.
+[docs/results.md](docs/results.md) has the runs, the numbers and what they don't show.
 
-- [x] The claim files, with known faults in them
-- [x] The old report
-- [x] The rules for when the two reports agree, written before the first comparison
-- [x] Bronze: each file loaded once
-- [x] Silver: one row for each claim, checked
-- [x] Gold: the new report
-- [x] Who may read what, in Unity Catalog
-- [x] One job that runs it all, defined in this repository
-- [x] The old and the new report compared
+## How it works
 
-The whole job has run on Databricks, on the free edition, on the first six files. It took 90
-seconds with nothing new to load. There are 63,000 rows in bronze, 60,000 claims in silver and
-5,760 denied claims in the report, the same as the answer key in every line, and every
-difference to the old report has a cause.
+One job runs five notebooks in a row. Each waits for the one before it, and if one fails, those
+after it don't start.
 
-The access rules are set there too. A test login in the group `claims_analysts` could read the
-report and was refused the files, bronze and silver.
-
-November has been tried in test catalogs, deleted since. So has a file that was sent twice under
-another name: the checks stopped the run, and the report stayed as it was.
+| Step | What it does |
+|---|---|
+| `1_bronze` | Loads each new file once, as it came, with Auto Loader |
+| `2_silver` | Keeps one checked row for each claim, with its newest answer |
+| `3_checks` | Stops the run if the numbers don't add up |
+| `4_gold` | Builds the new report |
+| `5_compare` | Explains every difference to the old report, or stops |
 
 ## The files
 
@@ -106,10 +100,35 @@ These rules were written before the first comparison, so that no gap could bend 
 A member id stands for a person, so in silver a mask shows it to the denial team only. Everyone
 else sees `***`, even the owner of the table. The report has no member ids at all.
 
+As the owner I can also open the files and bronze, where the member ids are not masked. In
+production the owner would be the job, and not a person.
+
 A mask changes what a query gets, without an error. The job runs as someone who isn't on the
 denial team, so it sees `***` too. That's why `3_checks` leaves the member id out when it
 compares rows. With it, the 350 rows that were set aside would no longer match their originals
 in bronze, and the check would fail for the wrong reason.
+
+## What production would need
+
+This is one person's project on the free edition. Before real claims could go through it:
+
+- **Separate places.** Development, test and production each get a catalog, and best a workspace
+  too. The code stays the same, because the catalog is already a parameter.
+- **A job that isn't a person.** It would run as a service principal, and only that may write to
+  the tables. Here it runs as me.
+- **Files from the sender.** They would land in an S3 bucket that Unity Catalog reads through an
+  external location. Here I upload them from my laptop.
+- **Only new rows in silver.** Each run reads all of bronze again. That's fine for 73,590 rows,
+  but a big table should only read what has come in since the last run.
+- **Reviewed changes.** Grants and catalogs in Terraform, a pull request that runs the job on test
+  data, and a deploy from the main branch.
+- **A team that hears about it.** An alert that reaches more than one person, a limit on how long a
+  run may take, and a page that says what to do when a file has no control total.
+- **The rules for patient data.** An agreement with Databricks, the compliance security profile,
+  and no notebook that shows single claims, because a run keeps what it printed. `2_silver` does
+  that here, to learn from.
+- **A month end with both reports.** Readers switch to the new one when its owner has agreed to
+  every difference, and not before.
 
 ## Run it
 
@@ -137,17 +156,6 @@ In the workspace, run `claims-lakehouse/files/notebooks/0_setup` once. It makes 
 databricks fs cp -r data/landing dbfs:/Volumes/claims_dev/landing/files
 databricks bundle run denial_report
 ```
-
-The job runs five notebooks in a row. Each one waits for the one before it, and if one fails,
-those after it don't start:
-
-| Step | What it does |
-|---|---|
-| `1_bronze` | Loads each new file once, as it came |
-| `2_silver` | Keeps one checked row for each claim, with its newest answer |
-| `3_checks` | Stops the run if the numbers don't add up |
-| `4_gold` | Builds the new report |
-| `5_compare` | Explains every difference to the old report, or stops |
 
 For the access rules, make the groups `claims_analysts` and `claims_denial_team` in the
 workspace settings, under Identity and access. Then run the notebook `access` once.

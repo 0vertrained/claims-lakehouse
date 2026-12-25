@@ -1,0 +1,27 @@
+The notebook access_test in the catalog claims_dev, run by a service principal
+
+December 24, 2026. The service principal owns nothing and has no other rights to the data.
+
+
+In the group claims_analysts
+----------------------------
+is in claims_analysts
+is not in claims_denial_team
+is refused  landing files
+is refused  bronze.claims
+is refused  silver.claims
+is refused  silver.claims_set_aside
+can read    gold.denials_by_month
+can read    gold.report_differences
+
+
+Added to the group claims_denial_team
+-------------------------------------
+is in claims_analysts
+is in claims_denial_team
+is refused  landing files
+is refused  bronze.claims
+can read    silver.claims, member id shows as M00822
+can read    silver.claims_set_aside, member id shows as M06402
+can read    gold.denials_by_month
+can read    gold.report_differences

@@ -1,0 +1,170 @@
+month,payer,denial_code,reason,denied_claims,denied_amount
+2026-05,Commercial,16,Information missing or wrong,77,37326.79
+2026-05,Commercial,18,Same claim sent before,34,11551.22
+2026-05,Commercial,197,No prior authorization,64,40100.03
+2026-05,Commercial,29,Filed too late,20,9412.82
+2026-05,Commercial,50,Not medically necessary,47,27828.55
+2026-05,Employer plan,16,Information missing or wrong,44,22686.68
+2026-05,Employer plan,18,Same claim sent before,19,12909.61
+2026-05,Employer plan,197,No prior authorization,23,11980.49
+2026-05,Employer plan,29,Filed too late,15,7158.55
+2026-05,Employer plan,50,Not medically necessary,19,8078.87
+2026-05,Medicaid,16,Information missing or wrong,60,27873.03
+2026-05,Medicaid,18,Same claim sent before,36,21792.12
+2026-05,Medicaid,197,No prior authorization,60,24932.95
+2026-05,Medicaid,29,Filed too late,24,12824.18
+2026-05,Medicaid,50,Not medically necessary,38,18538.14
+2026-05,Medicare,16,Information missing or wrong,99,57074.19
+2026-05,Medicare,18,Same claim sent before,47,26683.02
+2026-05,Medicare,197,No prior authorization,68,34128.68
+2026-05,Medicare,29,Filed too late,36,17626.72
+2026-05,Medicare,50,Not medically necessary,70,35705.71
+2026-05,Unknown,16,Information missing or wrong,5,493.12
+2026-05,Unknown,18,Same claim sent before,3,1106.27
+2026-05,Unknown,197,No prior authorization,3,2718.21
+2026-05,Unknown,29,Filed too late,1,977.96
+2026-06,Commercial,16,Information missing or wrong,68,28834.21
+2026-06,Commercial,18,Same claim sent before,39,26148.59
+2026-06,Commercial,197,No prior authorization,78,39031.54
+2026-06,Commercial,29,Filed too late,17,7979.29
+2026-06,Commercial,50,Not medically necessary,49,30407.11
+2026-06,Employer plan,16,Information missing or wrong,41,19825.71
+2026-06,Employer plan,18,Same claim sent before,14,4043.59
+2026-06,Employer plan,197,No prior authorization,23,11920.61
+2026-06,Employer plan,29,Filed too late,13,5582.42
+2026-06,Employer plan,50,Not medically necessary,15,8743.56
+2026-06,Medicaid,16,Information missing or wrong,72,32048.48
+2026-06,Medicaid,18,Same claim sent before,25,12300.06
+2026-06,Medicaid,197,No prior authorization,62,34194.78
+2026-06,Medicaid,29,Filed too late,29,15790.73
+2026-06,Medicaid,50,Not medically necessary,49,25630.71
+2026-06,Medicare,16,Information missing or wrong,88,52686.39
+2026-06,Medicare,18,Same claim sent before,46,31296.79
+2026-06,Medicare,197,No prior authorization,74,52060.42
+2026-06,Medicare,29,Filed too late,34,23659.29
+2026-06,Medicare,50,Not medically necessary,64,39260.98
+2026-06,Unknown,16,Information missing or wrong,2,1535.18
+2026-06,Unknown,18,Same claim sent before,2,1750.74
+2026-06,Unknown,197,No prior authorization,3,701.99
+2026-06,Unknown,29,Filed too late,1,44.97
+2026-06,Unknown,50,Not medically necessary,4,615.77
+2026-07,Commercial,16,Information missing or wrong,88,42909.70
+2026-07,Commercial,18,Same claim sent before,43,29034.21
+2026-07,Commercial,197,No prior authorization,72,33880.88
+2026-07,Commercial,29,Filed too late,28,15816.83
+2026-07,Commercial,50,Not medically necessary,54,27977.45
+2026-07,Employer plan,16,Information missing or wrong,29,12229.00
+2026-07,Employer plan,18,Same claim sent before,16,8997.28
+2026-07,Employer plan,197,No prior authorization,29,18977.72
+2026-07,Employer plan,29,Filed too late,3,1848.96
+2026-07,Employer plan,50,Not medically necessary,23,18934.18
+2026-07,Medicaid,16,Information missing or wrong,64,34207.57
+2026-07,Medicaid,18,Same claim sent before,45,20135.44
+2026-07,Medicaid,197,No prior authorization,45,26932.03
+2026-07,Medicaid,29,Filed too late,24,13013.71
+2026-07,Medicaid,50,Not medically necessary,42,27121.16
+2026-07,Medicare,16,Information missing or wrong,72,36453.33
+2026-07,Medicare,18,Same claim sent before,57,38777.59
+2026-07,Medicare,197,No prior authorization,80,40070.95
+2026-07,Medicare,29,Filed too late,34,14947.83
+2026-07,Medicare,50,Not medically necessary,52,30919.95
+2026-07,Unknown,16,Information missing or wrong,4,2848.22
+2026-07,Unknown,18,Same claim sent before,3,408.50
+2026-07,Unknown,197,No prior authorization,3,2902.54
+2026-07,Unknown,50,Not medically necessary,2,254.09
+2026-08,Commercial,16,Information missing or wrong,80,43784.70
+2026-08,Commercial,18,Same claim sent before,41,24042.88
+2026-08,Commercial,197,No prior authorization,73,41503.31
+2026-08,Commercial,29,Filed too late,20,12452.13
+2026-08,Commercial,50,Not medically necessary,42,21832.61
+2026-08,Employer plan,16,Information missing or wrong,31,13038.06
+2026-08,Employer plan,18,Same claim sent before,14,9508.64
+2026-08,Employer plan,197,No prior authorization,23,9868.64
+2026-08,Employer plan,29,Filed too late,9,8316.25
+2026-08,Employer plan,50,Not medically necessary,21,11052.08
+2026-08,Medicaid,16,Information missing or wrong,70,42474.38
+2026-08,Medicaid,18,Same claim sent before,31,21766.49
+2026-08,Medicaid,197,No prior authorization,63,32440.62
+2026-08,Medicaid,29,Filed too late,28,11943.23
+2026-08,Medicaid,50,Not medically necessary,43,19302.67
+2026-08,Medicare,16,Information missing or wrong,91,49682.95
+2026-08,Medicare,18,Same claim sent before,45,18445.59
+2026-08,Medicare,197,No prior authorization,80,48325.18
+2026-08,Medicare,29,Filed too late,36,25860.65
+2026-08,Medicare,50,Not medically necessary,59,35513.97
+2026-08,Unknown,16,Information missing or wrong,4,862.87
+2026-08,Unknown,18,Same claim sent before,1,289.35
+2026-08,Unknown,197,No prior authorization,2,199.12
+2026-08,Unknown,29,Filed too late,2,565.91
+2026-08,Unknown,50,Not medically necessary,3,2464.52
+2026-09,Commercial,16,Information missing or wrong,79,41502.13
+2026-09,Commercial,18,Same claim sent before,38,25642.49
+2026-09,Commercial,197,No prior authorization,59,28381.30
+2026-09,Commercial,29,Filed too late,21,8653.48
+2026-09,Commercial,50,Not medically necessary,44,29829.56
+2026-09,Employer plan,16,Information missing or wrong,38,14660.46
+2026-09,Employer plan,18,Same claim sent before,21,11289.98
+2026-09,Employer plan,197,No prior authorization,29,15554.56
+2026-09,Employer plan,29,Filed too late,13,7653.57
+2026-09,Employer plan,50,Not medically necessary,18,11254.89
+2026-09,Medicaid,16,Information missing or wrong,86,44996.66
+2026-09,Medicaid,18,Same claim sent before,29,16012.23
+2026-09,Medicaid,197,No prior authorization,55,28675.55
+2026-09,Medicaid,29,Filed too late,18,10155.63
+2026-09,Medicaid,50,Not medically necessary,46,23964.04
+2026-09,Medicare,16,Information missing or wrong,100,55116.76
+2026-09,Medicare,18,Same claim sent before,44,22853.15
+2026-09,Medicare,197,No prior authorization,66,35652.76
+2026-09,Medicare,29,Filed too late,31,18247.58
+2026-09,Medicare,50,Not medically necessary,65,37240.65
+2026-09,Unknown,16,Information missing or wrong,4,1844.80
+2026-09,Unknown,197,No prior authorization,5,3180.39
+2026-09,Unknown,50,Not medically necessary,3,288.31
+2026-10,Commercial,16,Information missing or wrong,89,54434.68
+2026-10,Commercial,18,Same claim sent before,32,18489.98
+2026-10,Commercial,197,No prior authorization,54,25025.42
+2026-10,Commercial,29,Filed too late,26,19030.82
+2026-10,Commercial,50,Not medically necessary,44,20083.48
+2026-10,Employer plan,16,Information missing or wrong,26,15497.39
+2026-10,Employer plan,18,Same claim sent before,15,12869.59
+2026-10,Employer plan,197,No prior authorization,44,34818.76
+2026-10,Employer plan,29,Filed too late,10,8543.68
+2026-10,Employer plan,50,Not medically necessary,13,8131.84
+2026-10,Medicaid,16,Information missing or wrong,66,29678.18
+2026-10,Medicaid,18,Same claim sent before,36,21078.20
+2026-10,Medicaid,197,No prior authorization,39,21309.32
+2026-10,Medicaid,29,Filed too late,21,11805.15
+2026-10,Medicaid,50,Not medically necessary,47,25732.09
+2026-10,Medicare,16,Information missing or wrong,101,44314.35
+2026-10,Medicare,18,Same claim sent before,58,27021.44
+2026-10,Medicare,197,No prior authorization,88,42133.87
+2026-10,Medicare,29,Filed too late,32,12764.56
+2026-10,Medicare,50,Not medically necessary,59,35313.14
+2026-10,Unknown,16,Information missing or wrong,2,2310.69
+2026-10,Unknown,18,Same claim sent before,2,121.51
+2026-10,Unknown,197,No prior authorization,5,1422.13
+2026-10,Unknown,50,Not medically necessary,3,3044.82
+2026-11,Commercial,16,Information missing or wrong,108,54979.13
+2026-11,Commercial,18,Same claim sent before,46,28414.69
+2026-11,Commercial,197,No prior authorization,88,39061.06
+2026-11,Commercial,29,Filed too late,27,15239.14
+2026-11,Commercial,50,Not medically necessary,71,34521.71
+2026-11,Employer plan,16,Information missing or wrong,44,24143.88
+2026-11,Employer plan,18,Same claim sent before,18,7019.15
+2026-11,Employer plan,197,No prior authorization,33,14367.34
+2026-11,Employer plan,29,Filed too late,12,3961.05
+2026-11,Employer plan,50,Not medically necessary,19,9235.01
+2026-11,Medicaid,16,Information missing or wrong,80,42435.66
+2026-11,Medicaid,18,Same claim sent before,40,18110.32
+2026-11,Medicaid,197,No prior authorization,72,35397.33
+2026-11,Medicaid,29,Filed too late,35,15870.48
+2026-11,Medicaid,50,Not medically necessary,60,39083.12
+2026-11,Medicare,16,Information missing or wrong,129,78280.73
+2026-11,Medicare,18,Same claim sent before,71,41130.36
+2026-11,Medicare,197,No prior authorization,105,54072.13
+2026-11,Medicare,29,Filed too late,46,24008.37
+2026-11,Medicare,50,Not medically necessary,84,45974.71
+2026-11,Unknown,16,Information missing or wrong,3,1719.39
+2026-11,Unknown,18,Same claim sent before,5,3688.65
+2026-11,Unknown,197,No prior authorization,3,2551.44
+2026-11,Unknown,29,Filed too late,1,144.67

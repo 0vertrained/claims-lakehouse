@@ -1,0 +1,42 @@
+The job when a file was sent twice, in a test catalog that has been deleted since
+
+All seven files were loaded. Then a copy of October arrived under the name claims_2026-10_again.csv.
+
+Started December 24, 2026, 19:09 Mountain Time. 64 seconds in all.
+
+  bronze   passed        20 s
+  silver   passed        16 s
+  checks   FAILED        20 s
+  gold     didn't start
+  compare  didn't start
+
+
+What the steps printed
+
+checks
+------
+     400  set aside, because nobody can use them
+  10,890  the same answer, sent twice
+   2,880  an older answer, because the claim has a newer one
+  70,000  in silver, one for each claim
+  84,170  together
+  84,170  rows in bronze
+
+  file                      rows_loaded  money_loaded  rows_sent  money_sent  agrees
+  claims_2026-05.csv        10100        5331601.05    10100      5331601.05  yes
+  claims_2026-06.csv        10580        5562808.43    10580      5562808.43  yes
+  claims_2026-07.csv        10580        5702595.62    10580      5702595.62  yes
+  claims_2026-08.csv        10580        5670950.69    10580      5670950.69  yes
+  claims_2026-09.csv        10580        5711362.91    10580      5711362.91  yes
+  claims_2026-10.csv        10580        5733138.38    10580      5733138.38  yes
+  claims_2026-10_again.csv  10580        5733138.38                           no
+  claims_2026-11.csv        10590        5644184.90    10590      5644184.90  yes
+
+  check                                passed  found
+  Every row is accounted for           yes     84,170 of 84,170
+  Each claim is there once             yes     0 too many
+  Each claim shows its newest answer   yes     0 don't
+  Each file matches its control total  no      claims_2026-10_again.csv
+  Each denial has a known reason       yes     0 don't
+
+Exception: Stopped before the report was built. Failed: Each file matches its control total (claims_2026-10_again.csv)
