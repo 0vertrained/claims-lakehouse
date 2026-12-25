@@ -1,0 +1,15 @@
+# Puts the notebooks into your Databricks workspace: databricks bundle deploy
+# The workspace's address is not in here. The command line tool takes it from your sign-in.
+bundle:
+  name: claims-lakehouse
+
+# Only this folder is uploaded. Nothing else in the project leaves your machine.
+sync:
+  paths:
+    - notebooks
+
+targets:
+  dev:
+    default: true
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/claims-lakehouse

@@ -19,7 +19,9 @@ payer in it.
 - [ ] One job that runs it all, defined in this repository
 - [ ] The old and the new report compared
 
-Nothing has run on Databricks yet.
+The setup has run on Databricks, on the free edition. The load step was tried there in a test
+catalog that has been deleted since: the first six files gave 63,000 rows, the same file under
+the same name added none, and a copy under another name came in again.
 
 ## The files
 
@@ -86,10 +88,30 @@ These rules were written before the first comparison, so that no gap could bend 
 
 ## Run it
 
-This part needs Python 3.9 or newer and nothing else:
+The files, the old report and the tests need Python 3.9 or newer and nothing else:
 
 ```bash
 python3 tools/make_claims.py
 python3 old_report/run.py 2026-10
 python3 -m unittest
 ```
+
+The rest runs on Databricks. The free edition is enough. Install the
+[Databricks command line tool](https://docs.databricks.com/aws/en/dev-tools/cli/install), sign
+in, and upload the notebooks:
+
+```bash
+databricks auth login
+databricks bundle deploy
+```
+
+Then, in the workspace, open `claims-lakehouse/files/notebooks`:
+
+1. Run `0_setup`. It makes the catalog `claims_dev` with its schemas and volumes.
+2. Upload the first six files:
+
+   ```bash
+   databricks fs cp -r data/landing dbfs:/Volumes/claims_dev/landing/files
+   ```
+
+3. Run `1_bronze`.
