@@ -13,14 +13,16 @@ payer in it.
 - [x] The old report
 - [x] The rules for when the two reports agree, written before the first comparison
 - [x] Bronze: each file loaded once
-- [ ] Silver: one row for each claim, checked
+- [x] Silver: one row for each claim, checked
 - [ ] Gold: the new report
 - [ ] Who may read what, in Unity Catalog
 - [ ] One job that runs it all, defined in this repository
 - [ ] The old and the new report compared
 
-Bronze has run on Databricks, on the free edition: six files gave 63,000 rows, and a second run
-added none. Silver has been tried in a test catalog, deleted since, and matched the answer key.
+Bronze and silver have run on Databricks, on the free edition. Six files gave 63,000 rows in
+bronze and 60,000 claims in silver, and a second run of each changed nothing. The checks and the
+new report have been tried in test catalogs, deleted since. The report matched the answer key in
+every cell, and in a catalog broken on purpose each check caught its fault.
 
 ## The files
 
@@ -113,4 +115,4 @@ Then, in the workspace, open `claims-lakehouse/files/notebooks`:
    databricks fs cp -r data/landing dbfs:/Volumes/claims_dev/landing/files
    ```
 
-3. Run `1_bronze`, then `2_silver`.
+3. Run `1_bronze`, `2_silver`, `3_checks` and `4_gold`, in this order.
