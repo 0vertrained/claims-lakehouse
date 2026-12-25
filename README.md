@@ -16,14 +16,17 @@ payer in it.
 - [x] Silver: one row for each claim, checked
 - [x] Gold: the new report
 - [ ] Who may read what, in Unity Catalog
-- [ ] One job that runs it all, defined in this repository
-- [ ] The old and the new report compared
+- [x] One job that runs it all, defined in this repository
+- [x] The old and the new report compared
 
-The first four notebooks have run on Databricks, on the free edition, on the first six files:
-63,000 rows in bronze, 60,000 claims in silver, and 5,760 denied claims in the report, the same
-as the answer key in every line. The comparison and the job have been tried in test catalogs,
-deleted since. There, all seven files went through in one run. A file sent twice under another
-name made the checks stop the run, and the report stayed as it was.
+The whole job has run on Databricks, on the free edition, on the first six files. It took 90
+seconds with nothing new to load. There are 63,000 rows in bronze, 60,000 claims in silver and
+5,760 denied claims in the report, the same as the answer key in every line, and every
+difference to the old report has a cause.
+
+November and the access rules have been tried in test catalogs, deleted since. So has a file
+that was sent twice under another name: the checks stopped the run, and the report stayed as it
+was.
 
 ## The files
 
@@ -88,6 +91,24 @@ These rules were written before the first comparison, so that no gap could bend 
 5. A difference without a cause stops the job.
 6. In a real move, the owner of the report decides which number is right and when it changes.
 
+## Who may read what
+
+`notebooks/access.sql` sets this in Unity Catalog. Access goes to groups, never to one person.
+
+| | landing and bronze | silver | gold |
+|---|---|---|---|
+| `claims_analysts` read the report | no | no | yes |
+| `claims_denial_team` follow up on single denials | no | yes, with member ids | yes |
+| everyone else | no | no | no |
+
+A member id stands for a person, so in silver a mask shows it to the denial team only. Everyone
+else sees `***`, even the owner of the table. The report has no member ids at all.
+
+A mask changes what a query gets, without an error. The job runs as someone who isn't on the
+denial team, so it sees `***` too. That's why `3_checks` leaves the member id out when it
+compares rows. With it, the 350 rows that were set aside would no longer match their originals
+in bronze, and the check would fail for the wrong reason.
+
 ## Run it
 
 The files, the old report and the tests need Python 3.9 or newer and nothing else:
@@ -125,6 +146,10 @@ those after it don't start:
 | `3_checks` | Stops the run if the numbers don't add up |
 | `4_gold` | Builds the new report |
 | `5_compare` | Explains every difference to the old report, or stops |
+
+For the access rules, make the groups `claims_analysts` and `claims_denial_team` in the
+workspace settings, under Identity and access. Then run the notebook `access` once.
+`access_test` tries every table as whoever runs it.
 
 To see November arrive, run the old report for it and send the seventh file:
 

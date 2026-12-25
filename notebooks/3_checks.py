@@ -31,7 +31,9 @@ results = []  # for each check: its name, whether it passed, and what it found
 
 # COMMAND ----------
 
-usable = bronze.exceptAll(set_aside.drop("reason"))
+# Without the member id, because this step may only see *** there (see the notebook access).
+columns = [name for name in bronze.columns if name != "member_id"]
+usable = bronze.select(columns).exceptAll(set_aside.select(columns))
 answers = usable.select("claim_id", F.col("answered_at").cast("timestamp")).distinct()
 newest = answers.groupBy("claim_id").agg(F.max("answered_at").alias("answered_at"))
 
